@@ -1,0 +1,59 @@
+# Input parameter file. 
+# Solves the SEAS benchmark problem BP9 (30 degree thrust):
+# https://strike.scec.org/cvws/seas/download/SEAS_BP9.pdf
+#
+# path to store output
+pth =./output/bp9-3d-unstructured/
+# name of mesh file (make sure this matches psi below):
+meshfile=BP9-3D_12blocks_30degreeDip.inp
+# details of output data:
+# number of grid points in each dimension ON EACH ELEMENT/BLOCK
+# make sure to resolve h* and l_b; should be written as integer.
+Nx = 8
+Ny = 8
+Nz = 8
+#
+# how many years to simulate
+sim_years = 200
+#
+# loading rate
+Vp = 1e-9
+#
+# fault slip rate 
+# VL = 1e-9
+# dip angle - make sure this matches meshfile:
+psi = 30
+# elastcity parameters
+ρ = 2.670
+ν = 0.25
+cs = 3.464
+# fluid density and gravitational acceleration (units consistent with ρ: stresses in MPa, depth in km)
+ρw = 1.0
+g = 9.8
+# constant factor in the background stress state (initial shear stress τ0 = c*σ0)
+c = 0.53
+# σn_min is the minimum effective normal stress parameter
+σn_min = 5
+# zh is depth to which pore pressure hydrostatic
+zh = 3
+#
+# rate-and-state friction parameters
+RSamin = 0.007
+RSamax = 0.025
+RSb = 0.012
+RSDc = 0.05
+RSf0 = 0.6
+RSV0 = 1e-6
+RSVinit = 1e-9
+RSH = 16
+RSHt = 2
+RSw = 12
+RSWf = 40
+#
+# SBP interior spatial order of accuracy
+SBPp   = 2
+#
+# linear solver for the elasticity problem: LU (direct; factor once) or CG (conjugate gradient)
+solver = LU
+# relative residual tolerance for CG (ignored for LU)
+cg_reltol = 1e-10
