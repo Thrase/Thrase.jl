@@ -89,7 +89,7 @@ function main()
     Nr = EToN0[2, :] 
     Ns = EToN0[3, :]
 
-    # Grid intervals per element and local direction (q, r, s), for meshes/BP9-3D_12blocks_30degreeDip.inp.
+    # Possible overwrite: Grid intervals per element and local direction (q, r, s), for meshes/BP9-3D_12blocks_30degreeDip.inp.
     # 1 km on the rate-and-state patch (down-dip N = 40 over 40 km, along strike N = 100 over 100 km);
     # coarser elsewhere: across strike N = 32 (4 km), end columns N = 20 (3.9 km), deep layer N = 54 (4 km).
     # EToN0 = Integer.([ 54 100  32  20 100  40  54 100  54  20  40  20;

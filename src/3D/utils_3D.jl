@@ -367,7 +367,8 @@ end
 
 
 # plot_fault_time_series will plot field "field" from "filename".
-# "field" has to be one of "slip", "V", "shear_stress", "state"
+# "field" has to be one of "slip_d", "slip_h", "slip_rate_d", "slip_rate_h",
+# "shear_stress_d", "shear_stress_h", "normal_stress", "state"
 function plot_fault_time_series(field, filename; mylabel = "", indices_only = false, headerlines = 2)
 
   @show filename
@@ -379,24 +380,41 @@ function plot_fault_time_series(field, filename; mylabel = "", indices_only = fa
   T = grid[headerlines:end, 1]  # Get time.
   T = T ./ 31556926 # convert to years.
  @show field
-  if field == "slip"
+  if field == "slip_d"
     y = grid[headerlines:sz[1],2]
     plt.plot(T, y, label = mylabel)
-    ylabel("slip [m]")
-  elseif field == "slip_rate"
+    ylabel("slip_d [m]")
+  elseif field == "slip_h"
     y = grid[headerlines:sz[1],3]
+    plt.plot(T, y, label = mylabel)
+    ylabel("slip_h [m]")
+  elseif field == "slip_rate_d"
+    y = grid[headerlines:sz[1],4]
     if indices_only
       plt.scatter([1:length(y)], y, label = mylabel)
     else
       plt.plot(T, y, label = mylabel)
     end
-    ylabel("log(slip rate [m/s])")
-  elseif field == "shear_stress"
-    y = grid[headerlines:sz[1],4]
-    plt.plot(T, y, label = mylabel)
-    ylabel("shear stress [MPa]")
-  elseif field == "normal_stress"
+    ylabel("log(slip rate d [m/s])")
+    
+  elseif field == "slip_rate_h"
     y = grid[headerlines:sz[1],5]
+    if indices_only
+      plt.scatter([1:length(y)], y, label = mylabel)
+    else
+      plt.plot(T, y, label = mylabel)
+    end
+    ylabel("log(slip rate h [m/s])")
+  elseif field == "shear_stress_d"
+    y = grid[headerlines:sz[1],6]
+    plt.plot(T, y, label = mylabel)
+    ylabel("shear stress d[MPa]")
+    elseif field == "shear_stress_h"
+    y = grid[headerlines:sz[1],7]
+    plt.plot(T, y, label = mylabel)
+    ylabel("shear stress h[MPa]")
+  elseif field == "normal_stress"
+    y = grid[headerlines:sz[1],8]
     plt.plot(T, y, label = mylabel)
     ylabel("normal stress [MPa]")
   elseif field == "stress_ratio"
@@ -405,7 +423,7 @@ function plot_fault_time_series(field, filename; mylabel = "", indices_only = fa
     plt.plot(T, yt ./ yn, label = mylabel)
     ylabel("shear/normal []")
   elseif field == "state"
-    y = grid[headerlines:sz[1],6]
+    y = grid[headerlines:sz[1],9]
     plt.plot(T, y, label = mylabel)
     ylabel("state")
   else
