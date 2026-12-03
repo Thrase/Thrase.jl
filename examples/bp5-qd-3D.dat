@@ -1,0 +1,62 @@
+# Input parameter file.
+# Solves the SEAS benchmark problem BP5-QD (vertical strike-slip fault in 3D):
+# https://strike.scec.org/cvws/seas/download/SEAS_BP5.pdf
+# Units: km, m, s, MPa, GPa, g/cm^3.
+#
+# path to store output
+pth = ./output/bp5-qd-3d/
+#
+# name of mesh file (in meshes/):
+meshfile = BP5_3D_mesh.inp
+#
+# target grid spacing (km) on blocks next to the fault and on the rate-and-state region (dx),
+# and on all other blocks (dx_far). The benchmark suggests 1 km on the fault; use larger
+# values (e.g. dx = 4, dx_far = 16) for a quick test.
+dx = 5.0
+dx_far = 20.0
+#
+# how many years to simulate
+sim_years = 1800
+#
+# loading rate (m/s)
+Vp = 1e-9
+#
+# elasticity parameters
+ρ = 2.670
+cs = 3.464
+ν = 0.25
+#
+# effective normal stress (MPa) and a lower bound used by the friction solve
+σn = 25
+σmin = 0.1
+#
+# rate-and-state friction parameters
+a0 = 0.004
+amax = 0.04
+b0 = 0.03
+f0 = 0.6
+V0 = 1e-6
+# characteristic slip distance (m), and its value in the nucleation zone
+L = 0.14
+Lnuc = 0.13
+# initial slip rate (m/s), and its value in the nucleation zone
+Vinit = 1e-9
+Vi = 0.03
+#
+# geometry of the frictional regions (km)
+lf = 100
+Wf = 40
+l = 60
+H = 12
+hs = 2
+ht = 2
+w = 12
+#
+# SBP interior spatial order of accuracy
+SBPp = 2
+#
+# linear solver for the elasticity problem: LU (direct; factor once), or conjugate gradient with a
+# Jacobi (CG), incomplete Cholesky (CG_IC), or algebraic multigrid (CG_AMG) preconditioner
+solver = CG_AMG
+# relative residual tolerance for CG (ignored for LU)
+cg_reltol = 1e-10
