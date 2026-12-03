@@ -2,7 +2,7 @@
 
 julia_version = "1.13.3"
 manifest_format = "2.1"
-project_hash = "616240835ee11bfad2038c5117d53bb2d0a00885"
+project_hash = "77bd770c14395dc3c0671dc4698ea2f465b39628"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -72,6 +72,13 @@ weakdeps = ["SparseArrays", "StaticArrays"]
     [deps.Adapt.extensions]
     AdaptSparseArraysExt = "SparseArrays"
     AdaptStaticArraysExt = "StaticArrays"
+
+[[deps.AlgebraicMultigrid]]
+deps = ["CommonSolve", "LinearAlgebra", "LinearSolve", "Printf", "Reexport", "SparseArrays", "TimerOutputs"]
+git-tree-sha1 = "bda79f50dfdcf546f210f9aa212deccdebb4b168"
+registries = "General"
+uuid = "2169fc97-5a83-5252-b627-83903c6c433c"
+version = "2.0.2"
 
 [[deps.AliasTables]]
 deps = ["PtrArrays", "Random"]
@@ -1157,6 +1164,13 @@ git-tree-sha1 = "9e887184f306b28dbfcff88cefbb0ec80f1aa9e0"
 registries = "General"
 uuid = "38a345b3-de98-5d2b-a5d3-14cd9215e700"
 version = "2.42.4+0"
+
+[[deps.LimitedLDLFactorizations]]
+deps = ["AMD", "LinearAlgebra", "SparseArrays"]
+git-tree-sha1 = "0a79513936f19e9829c15f6c5ff68e571a4b1ba1"
+registries = "General"
+uuid = "f5a24dde-3ab7-510b-b81b-6a72c6098d3b"
+version = "0.5.2"
 
 [[deps.LineSearch]]
 deps = ["ADTypes", "CommonSolve", "ConcreteStructs", "FastClosures", "LinearAlgebra", "MaybeInplace", "PrecompileTools", "SciMLBase", "SciMLJacobianOperators", "StaticArraysCore"]
@@ -2543,7 +2557,7 @@ uuid = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 version = "1.11.0"
 
 [[deps.Thrase]]
-deps = ["Combinatorics", "DelimitedFiles", "DiffEqCallbacks", "Documenter", "DocumenterTools", "Interpolations", "IterativeSolvers", "LinearAlgebra", "MeshGrid", "NonlinearSolve", "OrdinaryDiffEq", "Plots", "Printf", "PyPlot", "SparseArrayKit", "SparseArrays", "SpecialFunctions", "UnicodePlots"]
+deps = ["AlgebraicMultigrid", "Combinatorics", "DelimitedFiles", "DiffEqCallbacks", "Documenter", "DocumenterTools", "Interpolations", "IterativeSolvers", "LimitedLDLFactorizations", "LinearAlgebra", "MeshGrid", "NonlinearSolve", "OrdinaryDiffEq", "Plots", "Printf", "PyPlot", "SparseArrayKit", "SparseArrays", "SpecialFunctions", "UnicodePlots"]
 path = "."
 uuid = "3917ca59-4720-457e-a139-9f815f130244"
 version = "0.1.0"

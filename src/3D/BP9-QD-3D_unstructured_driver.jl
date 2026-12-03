@@ -26,6 +26,7 @@ include("utils_3D.jl")
 include("transfinite.jl")
 include("skeleton_meshplot.jl")
 include("odefun_BP9-QD-3D_unstructured.jl")
+include("preconditioners_3D.jl")
 
 # Before running this script, type
 # localARGS = ["./examples/bp9-qd-3D_unstructured.dat"]
@@ -150,22 +151,12 @@ function main()
     Hblock = blockdiag([lop[e].H̃ for e in 1:length(lop)]...)
     H̃ = blockdiag(Hblock, Hblock, Hblock)
 
-    # Global stiffness matrix (SPD) and the linear solver chosen in the input file:
-    #   solver = LU : sparse LU factorization computed once here; each solve is then two triangular solves.
-    #   solver = CG : conjugate gradient with a diagonal (Jacobi) preconditioner, warm-started from the
-    #                 previous displacement; stops when ‖r‖ ≤ cg_reltol*‖b‖.
+    # Global stiffness matrix (SPD) and the linear solver chosen in the input file
+    # (LU, CG, CG_IC, or CG_AMG; see preconditioners_3D.jl). For the CG solvers, each solve is
+    # warm-started from the previous displacement and stops when ‖r‖ ≤ cg_reltol*‖b‖.
     Kmat = -H̃*Mo
     solver = uppercase(solver)
-    if solver == "LU"
-        A = lu(Kmat)
-        Pl = nothing
-    elseif solver == "CG"
-        A = Kmat
-        Pl = Diagonal(diag(Kmat))
-    else
-        error("solver = $solver in the input file; must be LU or CG")
-    end
-    println("linear solver: ", solver, solver == "CG" ? " (reltol = $cg_reltol)" : "")
+    (A, Pl) = build_linear_solver(Kmat, solver, lop, vstarts)
    
     # Get a unique array indices for the faces corresponding to the fault/jump interface
     FToδstarts = bcstarts(FToB, FToE, FToLF, (RS_FAULT, VP_FAULT), Nq, Nr, Ns)
@@ -441,7 +432,7 @@ function main()
                         -16.0 0.0 0.0
                         -32.0 0.0 0.0
                           8.0 0.0 -10.0     # x3 = 10 km depth in the spec (x3 positive down) is z = -10 here
-                          16.0 0.0 -10.0
+                          12.0 0.0 -10.0
                           32.0 0.0 -10.0
                         -8.0 0.0 -10.0
                         -16.0 0.0 -10.0

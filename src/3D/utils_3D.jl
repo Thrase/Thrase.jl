@@ -153,9 +153,9 @@ function plot_slip(filename; idx_start = 1, headerlines=1, vert_limits = (-40, 0
     end
 
     if i == 1
-      plt.plot(W1, flt_loc, color = "blue")#, ls = "none", marker = ".", markersize = "0.5"); #interseismic phase
+      plt.plot(W1, flt_loc, color = "blue", ls = "none", marker = ".", markersize = "0.5") #interseismic phase
     else
-      plt.plot(W1, flt_loc, color = "blue")#, ls = "none", marker = ".", markersize = "0.5"); #interseismic phase
+      plt.plot(W1, flt_loc, color = "blue", ls = "none", marker = ".", markersize = "0.5") #interseismic phase
     end
 
    
@@ -168,8 +168,7 @@ function plot_slip(filename; idx_start = 1, headerlines=1, vert_limits = (-40, 0
       W1 = [W1; w1]
     end
 
-    plt.plot(W1, flt_loc, color = "red")#, ls = "none", marker = ".", markersize = "0.5"); #coseismic phase
-
+    plt.plot(W1, flt_loc, color = "red", ls = "none", marker = ".", markersize = "0.5") #coseismic phase
     ct = ct+1;
   end
 

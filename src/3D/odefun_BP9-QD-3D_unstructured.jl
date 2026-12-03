@@ -8,7 +8,9 @@ function linear_solve!(U, A, b, solver, Pl, reltol)
   if solver == "LU"
     ldiv!(U, A, b)
   else
-    _, ch = IterativeSolvers.cg!(U, A, b; Pl = Pl, reltol = reltol, maxiter = length(b), log = true)
+    # invokelatest: the CG_IC / CG_AMG preconditioner packages are loaded at run time (preconditioners_3D.jl)
+    _, ch = Base.invokelatest(IterativeSolvers.cg!, U, A, b; Pl = Pl, reltol = reltol, maxiter = length(b), log = true)
+    println("  $(solver): $(ch.iters) iterations")
     ch.isconverged || @warn "CG did not converge in $(ch.iters) iterations"
   end
   return U

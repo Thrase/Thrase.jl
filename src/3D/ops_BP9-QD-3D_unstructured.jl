@@ -450,7 +450,7 @@ function locoperator(p, Nq, Nr, Ns, μ, λ, metrics=create_metrics(p, Nq, Nr, Ns
   # {{{ Dirichlet BC penalties
     beta = 1
     h1 = Hq[1,1] 
-    h3 = Hq[1,1]
+    h3 = Hr[1,1]
     h5 = Hs[1,1]
     d = 3 #dimension? 
 
