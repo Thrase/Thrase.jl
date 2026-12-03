@@ -1,7 +1,7 @@
 using PyPlot 
 
 # live plot of the fault slip rate after every saved step (slow; for debugging only)
-const LIVE_FAULT_PLOT = true
+const LIVE_FAULT_PLOT = false
 using SparseArrays
 using LinearAlgebra
 using DelimitedFiles
@@ -381,18 +381,18 @@ function plot_fault_time_series(field, filename; mylabel = "", indices_only = fa
  @show field
   if field == "slip_d"
     y = grid[headerlines:sz[1],2]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("slip_d [m]")
   elseif field == "slip_h"
     y = grid[headerlines:sz[1],3]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("slip_h [m]")
   elseif field == "slip_rate_d"
     y = grid[headerlines:sz[1],4]
     if indices_only
       plt.scatter([1:length(y)], y, label = mylabel)
     else
-      plt.plot(T, y, label = mylabel)
+      plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     end
     ylabel("log(slip rate d [m/s])")
     
@@ -401,29 +401,29 @@ function plot_fault_time_series(field, filename; mylabel = "", indices_only = fa
     if indices_only
       plt.scatter([1:length(y)], y, label = mylabel)
     else
-      plt.plot(T, y, label = mylabel)
+      plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     end
     ylabel("log(slip rate h [m/s])")
   elseif field == "shear_stress_d"
     y = grid[headerlines:sz[1],6]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("shear stress d[MPa]")
     elseif field == "shear_stress_h"
     y = grid[headerlines:sz[1],7]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("shear stress h[MPa]")
   elseif field == "normal_stress"
     y = grid[headerlines:sz[1],8]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("normal stress [MPa]")
   elseif field == "stress_ratio"
     yt = grid[headerlines:sz[1],4]
     yn = grid[headerlines:sz[1],5]
-    plt.plot(T, yt ./ yn, label = mylabel)
+    plt.plot(T, yt ./ yn, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("shear/normal []")
   elseif field == "state"
     y = grid[headerlines:sz[1],9]
-    plt.plot(T, y, label = mylabel)
+    plt.plot(T, y, label = mylabel, ls = "none", marker = ".", markersize = 2)
     ylabel("state")
   else
     print("field not recognized")
@@ -882,8 +882,8 @@ function savedatafields(ψδ, t, i, stations, off_stations, fault, surface_coord
       push!(fault.t, t)
       push!(fault.slip_d, δd[fault.prof])   # slip along the down-dip profile at y = 0 (a copy, not a view)
       push!(fault.slip_h, δh[fault.prof])
-      push!(fault.tau_d, τd)
-      push!(fault.tau_h, τh)
+      push!(fault.tau_d, copy(τd))
+      push!(fault.tau_h, copy(τh))
       push!(fault.Vmax, Vmax)
 
       push!(stations.t, t)
@@ -998,7 +998,7 @@ function savedatafields(ψδ, t, i, stations, off_stations, fault, surface_coord
 
         # SAVE ON FAULT STATION DATA at t=0
         for s = 1:numstations
-          open("$(base_name)$(round(stations.xs[s],digits=2))_$(round(stations.ys[s],digits=2)).dat", "w") do f # This will overwrite the file everytime (it's not appending it!)
+          open("$(base_name)$(round(stations.xs[s],digits=2))_$(round(stations.ys[s],digits=2))_$(round(stations.zs[s],digits=2)).dat", "w") do f # This will overwrite the file everytime (it's not appending it!)
             write(f, "t slip_d slip_h slip_rate_d slip_rate_h shear_stress_d shear_stress_h normal_stress state\n")
             t = stations.t
             δd = stations.data[s].δd
@@ -1078,7 +1078,7 @@ function savedatafields(ψδ, t, i, stations, off_stations, fault, surface_coord
         end
 
         for s = 1:numstations
-          open("$(base_name)$(round(stations.xs[s],digits=2))_$(round(stations.ys[s], digits=2)).dat", "a") do f 
+          open("$(base_name)$(round(stations.xs[s],digits=2))_$(round(stations.ys[s],digits=2))_$(round(stations.zs[s],digits=2)).dat", "a") do f 
             t = stations.t
             δd = stations.data[s].δd
             δh = stations.data[s].δh
